@@ -36,7 +36,8 @@ void Game::Reset()
 		brick.x_position = gap + i * (brickWidth + gap);
 		brick.y_position = 5;
 		brick.doubleThick = true;
-		brick.color = ConsoleColor::DarkGreen;
+		// Black is 0. Starting three steps above it means the third hit lands on Black.
+		brick.color = static_cast<ConsoleColor>(Black + 3);
 		bricks.push_back(brick);
 	}
 }
@@ -89,12 +90,14 @@ void Game::Render() const
 	if (bricks.empty())
 	{
 		const std::string message = "You win! Press 'R' to play again.";
+		Console::ForegroundColor(White);
 		Console::SetCursorPosition((WINDOW_WIDTH - static_cast<int>(message.size())) / 2, WINDOW_HEIGHT / 2);
 		std::cout << message;
 	}
 	else if (!ball.moving && ball.y_position >= WINDOW_HEIGHT - 1)
 	{
 		const std::string message = "You lose. Press 'R' to play again.";
+		Console::ForegroundColor(White);
 		Console::SetCursorPosition((WINDOW_WIDTH - static_cast<int>(message.size())) / 2, WINDOW_HEIGHT / 2);
 		std::cout << message;
 	}
